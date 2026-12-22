@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menú de electrónica</title>
+<meta name="claude:search" content="Menú de productos electrónicos en español. Se pueden ver celulares, computadoras, audio y accesorios por categoría. Catálogo sencillo de tienda con lista de precios por consultar.">
+<style>
+:root{--bg:#eef2f7;--card:#fff;--ink:#14213d;--soft:#52607a;--accent:#1f5fd0;--line:#cdd6e4;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1729;--card:#18233b;--ink:#eef2fb;--soft:#a9b6d0;--accent:#7fabff;--line:#2c3a59;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1729;--card:#18233b;--ink:#eef2fb;--soft:#a9b6d0;--accent:#7fabff;--line:#2c3a59;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:40rem;margin:auto;padding:2rem 1rem}
+h1{font-size:2.2rem;line-height:1.1;margin:0 0 .3rem}
+p{margin:0;color:var(--soft)}
+nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0}
+button{font:inherit;padding:.45rem 1rem;border:1px solid var(--line);border-radius:2rem;background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--card)}
+h2{font-size:1.25rem;color:var(--accent);margin:1.5rem 0 .5rem}
+ul{list-style:none;margin:0;padding:0 1rem;background:var(--card);border-radius:.75rem}
+li{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+li:last-child{border:0}
+li span{color:var(--soft);white-space:nowrap}
+</style>
+</head>
+<body>
+<main>
+<h1>Menú de electrónica</h1>
+<p>Elige una categoría y pregunta por el producto que te interese.</p>
+<nav id="nav"></nav>
+<div id="lista"></div>
+</main>
+<script>
+const datos={
+"Celulares":["Teléfono inteligente básico","Teléfono inteligente gama media","Teléfono inteligente gama alta"],
+"Computadoras":["Laptop para estudiantes","Computadora de escritorio","Tableta"],
+"Audio":["Audífonos inalámbricos","Bocina Bluetooth","Barra de sonido"],
+"Accesorios":["Cargador","Cable USB","Memoria USB","Mouse inalámbrico"]};
+const nav=document.getElementById("nav"),lista=document.getElementById("lista");
+function ver(c){
+lista.innerHTML=Object.keys(datos).filter(k=>c==="Todo"||k===c).map(k=>`<h2>${k}</h2><ul>${datos[k].map(p=>`<li>${p}<span>Consultar precio</span></li>`).join("")}</ul>`).join("");
+for(const b of nav.children)b.setAttribute("aria-pressed",b.textContent===c);
+}
+for(const c of ["Todo",...Object.keys(datos)]){const b=document.createElement("button");b.textContent=c;b.onclick=()=>ver(c);nav.append(b)}
+ver("Todo");
+</script>
+</body>
+</html>
